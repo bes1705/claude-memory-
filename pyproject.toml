@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "claude-memory"
+version = "1.0.0"
+description = "Automatic session memory synthesis for Claude Code — local, free, zero friction"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "seb-stadelmann"}]
+keywords = ["claude", "claude-code", "memory", "ai", "coding-assistant", "ollama"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+cloud = ["anthropic>=0.40.0"]
+
+[project.scripts]
+claude-memory = "claude_memory.install:main"
+
+[project.urls]
+Homepage = "https://github.com/seb-stadelmann/claude-memory"
+Repository = "https://github.com/seb-stadelmann/claude-memory"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["claude_memory*"]
