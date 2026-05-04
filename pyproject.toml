@@ -4,15 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "claude-memory"
-version = "1.0.0"
+version = "1.0.1"
 description = "Automatic session memory synthesis for Claude Code — local, free, zero friction"
 readme = "README.md"
-license = {text = "MIT"}
+license = "MIT"
 authors = [{name = "Bes Tab"}]
 keywords = ["claude", "claude-code", "memory", "ai", "coding-assistant", "ollama"]
 classifiers = [
     "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: MIT License",
     "Topic :: Software Development :: Libraries",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
