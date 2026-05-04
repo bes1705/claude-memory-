@@ -7,10 +7,6 @@ Reads session transcript from stdin, synthesizes memories.
 import sys, io, json, logging
 from pathlib import Path
 
-if sys.platform == "win32":
-    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
-    sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding="utf-8", errors="replace")
-
 LOG_FILE = Path.home() / ".claude" / "memories" / "hook.log"
 LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
 logging.basicConfig(filename=str(LOG_FILE), level=logging.INFO,
@@ -19,6 +15,9 @@ log = logging.getLogger("claude_memory.hook")
 
 
 def main():
+    if sys.platform == "win32":
+        sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
+        sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding="utf-8", errors="replace")
     try:
         raw  = sys.stdin.read().strip()
         data = json.loads(raw) if raw else {}
