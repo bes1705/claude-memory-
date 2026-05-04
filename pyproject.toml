@@ -26,8 +26,8 @@ cloud = ["anthropic>=0.40.0"]
 claude-memory = "claude_memory.install:main"
 
 [project.urls]
-Homepage = "https://github.com/bes1705/claude-memory-"
-Repository = "https://github.com/bes1705/claude-memory-"
+Homepage = "https://github.com/bes1705/claude-memory"
+Repository = "https://github.com/bes1705/claude-memory"
 
 [tool.setuptools.packages.find]
 where = ["."]

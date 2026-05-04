@@ -1,24 +1,41 @@
 # claude-memory
 
-**Automatic session memory for Claude Code.** No manual saves. No cloud. No subscription.
+[![CI](https://github.com/bes1705/claude-memory/actions/workflows/ci.yml/badge.svg)](https://github.com/bes1705/claude-memory/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/claude-memory)](https://pypi.org/project/claude-memory/)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-At the end of every Claude Code session, `claude-memory` automatically captures what happened, synthesizes the durable knowledge, and writes typed memory files — so the next session starts warm.
+**Automatic session memory for Claude Code. Local-first, typed schema, zero cloud required.**
 
 ---
 
-## The problem
+## Why this, when claude-mem already exists?
 
-Claude Code forgets everything when you close a session. Next session you re-explain your stack, your preferences, your decisions. Every time.
+`claude-mem` is cloud-only — it requires an Anthropic API key, costs money per session, and sends your session data to an external API.
 
-## The solution
+`claude-memory` does the same thing but works entirely offline via [Ollama](https://ollama.com) and is **free by default**. Cloud (Haiku) is optional when you need higher quality.
+
+The second difference is structure. Most memory tools write a monolithic markdown blob. `claude-memory` writes **typed files with TTL expiration** and a single `MEMORY.md` index — so Claude loads only what's relevant, and stale data prunes itself automatically.
+
+| | claude-mem | **claude-memory** |
+|---|---|---|
+| Works offline | ✗ | **✓ (Ollama)** |
+| Typed schema | ✗ | **✓ (user/feedback/project/reference)** |
+| TTL expiration | ✗ | **✓ (auto-pruning)** |
+| Per-file frontmatter | ✗ | **✓** |
+| Cost | API required | **Free (Ollama) or ~$0.001/session (Haiku)** |
+
+---
+
+## How it works
 
 `claude-memory` hooks into Claude Code's native Stop event. When your session ends:
 
-1. It reads the session transcript (tool calls + messages)
-2. Routes to **Claude Haiku** (fast, cheap) or **Ollama** (local, free) for synthesis
+1. Reads the session transcript (tool calls + messages)
+2. Routes to **Ollama** (local, free) or **Claude Haiku** (fast, cheap) for synthesis
 3. Extracts memories typed as `user`, `feedback`, `project`, or `reference`
 4. Writes structured `.md` files with TTL expiration
-5. Updates `MEMORY.md` — a single index file Claude reads at the next session start
+5. Updates `MEMORY.md` — a single index Claude reads at the next session start
 
 **Zero friction. Zero manual steps.**
 
@@ -33,7 +50,7 @@ pip install claude-memory
 claude-memory install
 ```
 
-That's it. The hook is registered. From now on, every session end triggers synthesis.
+That's it. The hook is registered. Every session end triggers synthesis automatically.
 
 ## Usage
 
@@ -49,10 +66,10 @@ claude-memory uninstall
 
 | Mode | Setup | Cost |
 |------|-------|------|
+| Local (Ollama) | Install [Ollama](https://ollama.com) + `ollama pull gemma3` | **Free** |
 | Cloud (Haiku) | Set `ANTHROPIC_API_KEY` env var | ~$0.001/session |
-| Local (Ollama) | Install [Ollama](https://ollama.com) + `ollama pull gemma3` | Free |
 
-If both are available, Haiku is used. If the API key is missing, Ollama is used automatically.
+Ollama is the default. If Ollama is unavailable and `ANTHROPIC_API_KEY` is set, Haiku is used as fallback.
 
 ## Memory types
 
@@ -65,7 +82,7 @@ If both are available, Haiku is used. If the API key is missing, Ollama is used 
 
 Expired memories are automatically pruned at session end.
 
-## Memory files
+## Memory structure
 
 Memories are stored in your Claude Code project memory directory:
 
@@ -77,7 +94,7 @@ Memories are stored in your Claude Code project memory directory:
 └── reference_vps_ssh_config.md
 ```
 
-Each file has frontmatter:
+Each file uses frontmatter:
 
 ```markdown
 ---
@@ -118,8 +135,8 @@ The specific combination (stop-hook + tool-call capture + typed schema + TTL + a
 
 - Python 3.10+
 - Claude Code CLI
-- `anthropic` package (optional, for cloud synthesis): `pip install claude-memory[cloud]`
-- Ollama (optional, for local synthesis): [ollama.com](https://ollama.com)
+- Ollama (recommended, free): [ollama.com](https://ollama.com) + `ollama pull gemma3`
+- `anthropic` package (optional, for cloud fallback): `pip install claude-memory[cloud]`
 
 ## License
 
